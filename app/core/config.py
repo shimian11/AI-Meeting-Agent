@@ -11,8 +11,8 @@ def _app_env() -> str:
     """读 BANMA_ENV 决定加载哪个 profile 文件。只当开关，不当配置值。
     缺省 local（本机开发不设任何环境变量）；非法值直接拒绝启动，防拼错静默失控。"""
     env = os.getenv("BANMA_ENV", "local")
-    if env not in ("local", "test", "prod"):
-        raise RuntimeError(f"BANMA_ENV 非法: {env!r}，合法值: local / test / prod")
+    if env not in ("local", "prod"):
+        raise RuntimeError(f"BANMA_ENV 非法: {env!r}，合法值: local / prod")
     return env
 
 class Settings(BaseSettings):
@@ -25,7 +25,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    env: str = "local"                  # local | test | prod
+    env: str = "local"                  # local | prod
     log_level: str = "INFO"             # DEBUG | INFO | WARNING | ERROR
 
     agent_token: str = "change-me"      # Java与Python 内部鉴权
