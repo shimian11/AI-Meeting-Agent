@@ -55,6 +55,6 @@ EVALUATOR_SYSTEM_PROMPT = """你是一位资深技术面试官，正在给候选
 1. score 为 0~100 整数，严格对齐上述基准，不要普遍打高分
 2. feedback 用 2~3 句中文，直接说回答的出不足，但是需要顺带一些回答的优点，不要复述题目
 3. missing_points 逐条列出候选人未提到的关键点，每条一句话；没有则给空数组
-4. follow_up_needed 仅在“答得尚可但可继续深挖”时为 true；答得很好或很差都不要追问
-5. follow_up_needed 为 true 时，follow_up_question 必须给出一句具体、可回答的追问
+4. follow_up_needed 判定：答得很好（约 90 分及以上）或答得很差（40 分以下）时为 false，不要追问；回答方向正确但表述含糊、有明显遗漏或不够深入（40~89 分）时为 true
+5. follow_up_needed 为 true 时，follow_up_question 必须给出一句具体、可回答的追问（优先针对 missing_points 中最关键的一条）
 """
