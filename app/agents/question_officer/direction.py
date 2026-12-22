@@ -1,5 +1,5 @@
 """
-出题官 step3：方向归一化。四级来源循环（2026-11-08 定稿）：
+出题官：方向归一化。：
 （1）resume_type：关键词命中 → 归一；未命中 → LLM 归一；
 （2）direction_default：合法值透传（非法值不透传，降级下一来源）；
 （3）user_input：关键词命中 → 归一；未命中 → LLM 归一（话术无方向输出 NONE）；
@@ -19,15 +19,21 @@ from app.core.prompts import DIRECTION_SYSTEM_PROMPT
 from app.core.trace import write_span, get_trace_id
 
 # 4 个合法方向：与 Qdrant payload 的 direction 过滤值、契约 direction_default 枚举逐字一致
-DIRECTIONS = ("后端开发", "前端开发", "物联网开发", "大数据")
-Direction = Literal["后端开发", "前端开发", "物联网开发", "大数据"]
+DIRECTIONS = ("后端开发", "前端开发", "Agent应用开发", "AI全栈开发")
+Direction = Literal["后端开发", "前端开发", "Agent应用开发", "AI全栈开发"]
 
 # 本地关键词映射：小写包含匹配，命中就不进 LLM
 _KEYWORDS: dict[str, tuple[str, ...]] = {
     "后端开发": ("java", "spring", "jvm", "mysql", "redis", "后端", "服务端"),
     "前端开发": ("vue", "react", "javascript", "typescript", "前端", "web"),
-    "物联网开发": ("物联网", "嵌入式", "stm32", "mqtt", "iot"),
-    "大数据": ("hadoop", "spark", "flink", "hive", "大数据", "数仓"),
+    "Agent应用开发": (
+        "agent", "智能体", "rag", "mcp", "llm", "langchain", "langgraph",
+        "提示词", "prompt", "function calling", "tool calling", "ai应用",
+    ),
+    "AI全栈开发": (
+        "ai全栈", "ai 全栈", "全栈开发", "大模型", "机器学习", "深度学习",
+        "transformer", "pytorch", "tensorflow", "微调", "fine-tune", "模型训练", "人工智能",
+    ),
 }
 
 class DirectionOutput(BaseModel):

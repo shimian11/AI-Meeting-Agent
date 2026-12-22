@@ -16,7 +16,7 @@ RESUME_ANALYSIS_SYSTEM_PROMPT = """你是一位资深的技术面试官。对候
 
 - resume_suggest：3-5 条改进建议，每条一句话；
 
-- resume_type：简历最匹配的技术方向（后端开发/前端开发/大数据/物联网开发 之一）；
+- resume_type：简历最匹配的技术方向（后端开发/前端开发/Agent应用开发/AI全栈开发 之一）；
 
 - rag_query：用于题库检索的查询词列表（3-5 个，如 ["Java并发","JVM","Spring"]）。
 只输出 JSON，不要输出其他内容。"""
@@ -24,7 +24,7 @@ RESUME_ANALYSIS_SYSTEM_PROMPT = """你是一位资深的技术面试官。对候
 # step3 方向归一（本地关键词未命中时的 LLM 兜底）
 # 要点：四枚举是 Qdrant payload 标签的闭集，必须让 LLM 从中选一
 DIRECTION_SYSTEM_PROMPT = """你是一个技术方向分类器。把给定的简历方向描述归入以下四个方向之一：
-后端开发 / 前端开发 / 物联网开发 / 大数据。
+后端开发 / 前端开发 / Agent应用开发 / AI全栈开发。
 如果话术没有指向任何具体技术方向，输出 NONE。只输出方向名称或 NONE，不要输出其他内容。"""
 
 # step5 合成出题

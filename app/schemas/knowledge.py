@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-Direction = Literal["后端开发", "前端开发", "物联网开发", "大数据开发"]
+Direction = Literal["后端开发", "前端开发", "Agent应用开发", "AI全栈开发"]
 
 class KnowledgeIngestRequest(BaseModel):
     trace_id: str
